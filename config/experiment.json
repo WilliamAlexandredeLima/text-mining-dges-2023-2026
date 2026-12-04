@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "test_size": 0.30,
+  "stratified": true,
+  "minimum_documents_per_cnaef_class": 10,
+  "text_column": "texto_lemmatizado_v2",
+  "target_column": "area_cnaef",
+  "tfidf": {
+    "lowercase": false,
+    "ngram_range": [1, 2],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true
+  },
+  "linear_svc": {
+    "C": 1.0,
+    "max_iter": 10000,
+    "random_state": 42
+  },
+  "cross_validation": {
+    "type": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "minilm": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "normalize_embeddings": true,
+    "batch_size": 32
+  },
+  "paired_stratified_bootstrap": {
+    "n_resamples": 5000,
+    "random_state": 42
+  }
+}
